@@ -3,145 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Protocolos</title>
+    <title>Sistema de Protocolos Moderno</title>
     <style>
         :root {
             --primary: #25d366;
-            --secondary: #128c7e;
-            --bg: #f0f2f5;
+            --primary-hover: #1ebd5b;
+            --secondary: #6c757d;
+            --secondary-hover: #5a6268;
+            --accent: #128c7e;
+            --bg: #f8f9fa;
             --card: #ffffff;
-            --text: #333;
+            --text: #212529;
+            --border: #dee2e6;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--bg);
             color: var(--text);
             display: flex;
             justify-content: center;
-            padding: 20px;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
         }
 
         .container {
             background: var(--card);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
             width: 100%;
-            max-width: 500px;
+            max-width: 480px;
         }
 
         h2 {
             text-align: center;
-            color: var(--secondary);
-            margin-bottom: 25px;
+            color: var(--accent);
+            margin-top: 0;
+            margin-bottom: 24px;
+            font-weight: 700;
         }
 
         .section {
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--border);
+            margin-bottom: 24px;
         }
 
         label {
             display: block;
             margin-bottom: 8px;
+            font-size: 14px;
             font-weight: 600;
+            color: #495057;
         }
 
         input, select {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
             box-sizing: border-box;
-            font-size: 16px;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.1);
         }
 
         .btn-group {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
         button {
             cursor: pointer;
             border: none;
-            border-radius: 8px;
-            padding: 12px;
-            font-weight: bold;
-            transition: 0.3s;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-add {
-            background-color: var(--secondary);
+            background-color: var(--accent);
             color: white;
             white-space: nowrap;
+        }
+
+        .btn-add:hover {
+            background-color: #0d6d62;
         }
 
         .btn-send {
             background-color: var(--primary);
             color: white;
             width: 100%;
-            font-size: 18px;
-            margin-top: 10px;
+            font-size: 16px;
+            margin-top: 12px;
+            padding: 14px;
         }
 
-        button:hover {
-            opacity: 0.9;
+        .btn-send:hover {
+            background-color: var(--primary-hover);
             transform: translateY(-1px);
         }
 
-        .btn-clear {
-            background-color: #ff4d4d;
+        .btn-clear-fields {
+            background-color: var(--secondary);
             color: white;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-clear-fields:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        .btn-clear-list {
+            background: none;
+            color: #dc3545;
             font-size: 12px;
-            padding: 5px 10px;
-            margin-top: -10px;
-            margin-bottom: 15px;
+            padding: 4px 0;
+            margin-bottom: 12px;
+            font-weight: normal;
+            text-decoration: underline;
+        }
+
+        .btn-clear-list:hover {
+            color: #a71d2a;
+        }
+
+        ::placeholder {
+            color: #adb5bd;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Gerador de Protocolos</h2>
+    <h2>Sistema de Protocolos</h2>
 
     <div class="section">
-        <label for="newProcess">Cadastrar Novo Tipo de Processo:</label>
+        <label for="newProcess">Cadastrar Novo Protocolo:</label>
         <div class="btn-group">
             <input type="text" id="newProcess" placeholder="Ex: Manutenção Técnica">
             <button class="btn-add" onclick="addProcess()">Adicionar</button>
         </div>
     </div>
 
-    <div class="section">
-        <label for="processSelect">Selecione o Protocolo:</label>
-        <select id="processSelect">
-            <option value="">Selecione um processo...</option>
-        </select>
-        <button class="btn-clear" onclick="clearList()">Limpar Lista</button>
+    <div class="divider"></div>
 
-        <label for="userName">Nome do Cliente:</label>
-        <input type="text" id="userName" placeholder="Nome completo">
+    <div class="section">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <label for="processSelect">Selecione o Protocolo:</label>
+            <button class="btn-clear-list" onclick="clearList()">Apagar Lista</button>
+        </div>
+        <select id="processSelect">
+            <option value="">Escolha uma opção...</option>
+        </select>
+
+        <label for="userName">Nome Completo:</label>
+        <input type="text" id="userName" placeholder="Digite o nome">
 
         <label for="userPhone">Telefone:</label>
         <input type="tel" id="userPhone" placeholder="(00) 00000-0000">
 
         <label for="userEmail">E-mail:</label>
-        <input type="email" id="userEmail" placeholder="email@exemplo.com">
+        <input type="email" id="userEmail" placeholder="exemplo@email.com">
+        
+        <button class="btn-clear-fields" onclick="clearFields()">Limpar Campos</button>
+        <button class="btn-send" onclick="sendWhatsApp()">Enviar para WhatsApp</button>
     </div>
-
-    <button class="btn-send" onclick="sendWhatsApp()">Enviar para WhatsApp</button>
 </div>
 
 <script>
-    // Carregar dados ao iniciar
+    // Inicialização
     document.addEventListener('DOMContentLoaded', () => {
         loadList();
     });
 
-    // Função para adicionar novo processo à lista
+    // Adiciona novo item ao menu suspenso e salva no navegador
     function addProcess() {
         const input = document.getElementById('newProcess');
         const processName = input.value.trim();
@@ -159,13 +216,12 @@
         loadList();
     }
 
-    // Função para carregar a lista do LocalStorage no Select
+    // Carrega a lista de processos do LocalStorage
     function loadList() {
         const select = document.getElementById('processSelect');
         const processes = JSON.parse(localStorage.getItem('myProcesses')) || [];
         
-        // Mantém apenas a primeira opção padrão
-        select.innerHTML = '<option value="">Selecione um processo...</option>';
+        select.innerHTML = '<option value="">Escolha uma opção...</option>';
         
         processes.forEach(proc => {
             const option = document.createElement('option');
@@ -175,15 +231,23 @@
         });
     }
 
-    // Função para limpar a lista de processos salvos
+    // Apaga permanentemente a lista de processos cadastrados
     function clearList() {
-        if(confirm("Deseja apagar todos os processos salvos?")) {
+        if(confirm("Deseja apagar permanentemente todos os tipos de protocolos cadastrados?")) {
             localStorage.removeItem('myProcesses');
             loadList();
         }
     }
 
-    // Função para enviar os dados via WhatsApp
+    // Limpa apenas os campos de texto do formulário
+    function clearFields() {
+        document.getElementById('processSelect').selectedIndex = 0;
+        document.getElementById('userName').value = "";
+        document.getElementById('userPhone').value = "";
+        document.getElementById('userEmail').value = "";
+    }
+
+    // Formata e envia a mensagem para o WhatsApp
     function sendWhatsApp() {
         const phoneDestination = "5551984094897";
         const protocol = document.getElementById('processSelect').value;
@@ -192,15 +256,15 @@
         const email = document.getElementById('userEmail').value;
 
         if (!protocol || !name) {
-            alert("Por favor, preencha pelo menos o tipo de protocolo e o nome.");
+            alert("Por favor, preencha o tipo de protocolo e o nome do cliente.");
             return;
         }
 
-        const message = `*Novo Protocolo Solicitado*%0A%0A` +
-                        `*Protocolo:* ${protocol}%0A` +
+        const message = `*SOLICITAÇÃO DE PROTOCOLO*%0A%0A` +
+                        `*Tipo:* ${protocol}%0A` +
                         `*Nome:* ${name}%0A` +
-                        `*Telefone:* ${phone}%0A` +
-                        `*Email:* ${email}`;
+                        `*Telefone:* ${phone || 'Não informado'}%0A` +
+                        `*Email:* ${email || 'Não informado'}`;
 
         const url = `https://wa.me/${phoneDestination}?text=${message}`;
         
